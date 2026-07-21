@@ -1,0 +1,155 @@
+# ============================================
+# SISTEMA DE VENDAS AUTOMATICAS IPTV
+# Venda via WhatsApp 24h - App Android
+# ============================================
+
+## COMO FUNCIONA
+
+1. CLIENTE envia mensagem no WhatsApp
+2. BOT responde automaticamente com produtos
+3. CLIENTE escolhe produto e quantidade
+4. CLIENTE informa dados e forma de pagamento
+5. CLIENTE paga (PIX = instantaneo)
+6. CODIGO IPTV e enviado automaticamente!
+
+## ESTRUTURA DO PROJETO
+
+iptv-sales-system/
+├── backend/              # Servidor Node.js
+│   ├── server.js         # API e servidor principal
+│   ├── database.js       # Banco de dados SQLite
+│   ├── whatsapp.js       # Integracao WhatsApp (gratis)
+│   ├── sales.js          # Logica de vendas automaticas
+│   ├── public/           # Painel admin web
+│   │   └── index.html    # Interface admin
+│   └── data/             # Banco de dados
+├── app/                  # App Android (Expo)
+│   ├── App.js            # App principal
+│   └── package.json      # Dependencias
+├── instalar.bat          # Instalador Windows
+└── iniciar.bat           # Iniciar sistema
+
+## INSTALACAO RAPIDA
+
+### 1. Pre-requisitos
+- Node.js 18+ (https://nodejs.org)
+- npm (vem com Node.js)
+- Para app Android: Expo Go (play store)
+
+### 2. Instalar Backend
+```
+cd E:\iptv-sales-system\backend
+npm install
+```
+
+### 3. Iniciar Backend
+```
+cd E:\iptv-sales-system\backend
+node server.js
+```
+
+### 4. Conectar WhatsApp
+- Ao iniciar, aparecera um QR Code no terminal
+- Abra WhatsApp no celular
+- Va em Dispositivos Conectados
+- Escaneie o QR Code
+- Pronto! WhatsApp conectado
+
+### 5. Painel Admin
+- Abra http://localhost:3000 no navegador
+- Gerencie produtos, codigos e pedidos
+
+### 6. App Android (Opcional)
+```
+cd E:\iptv-sales-system\app
+npm install
+npx expo start
+```
+- Instale Expo Go na Play Store
+- Escaneie o QR Code
+- O app funciona no celular
+
+## COMO ADICIONAR CODIGOS IPTV
+
+### Pelo Painel Admin (Web):
+1. Acesse http://localhost:3000
+2. Va em "Codigos"
+3. Clique "+ Adicionar"
+4. Selecione o produto
+5. Cole os codigos (1 por linha)
+6. Clique "Importar"
+
+### Pelo App Android:
+1. Abra o app
+2. Va na aba "Codigos"
+3. Toque em "+ Adicionar"
+4. Selecione o produto
+5. Cole os codigos
+6. Toque em "Importar"
+
+### Exemplo de codigos:
+```
+ABC123-DEF456-GHI789
+JKL012-MNO345-PQR679
+STU678-VWX901-YZA234
+```
+
+## COMO FUNCIONA A ENTREGA
+
+### Produtos com Entrega Automatica (IPTV):
+- Sistema envia codigo disponivel automaticamente
+- Cliente recebe codigo no WhatsApp
+- Nao precisa de intervencao manual
+
+### Produtos com Entrega Manual (Cursos, Servicos):
+- Pedido fica como "Pagamento Confirmado"
+- Admin envia manualmente
+- Confirme no painel quando entregar
+
+## CONFIGURACOES IMPORTANTES
+
+### Chave PIX:
+1. Acesse http://localhost:3000
+2. Va em "Configuracoes"
+3. Insira sua chave PIX
+4. Salve
+
+### Telefone Admin:
+- Receba notificacoes de novos pedidos
+- Formato: 5511999999999 (com codigo do pais)
+
+## FLUXO DO CLIENTE NO WHATSAPP
+
+1. Cliente: "Ola"
+2. Bot: "Bem-vindo! Opcoes: 1-Produtos 2-Pedidos 3-Ajuda"
+3. Cliente: "1"
+4. Bot: Lista de produtos com estoque
+5. Cliente: "1" (ID do produto)
+6. Bot: "Quantidade?"
+7. Cliente: "3"
+8. Bot: Resumo + Confirmar
+9. Cliente: "1" (Confirmar)
+10. Bot: "Seu nome?"
+11. Cliente: "Joao"
+12. Bot: "Seu email?"
+13. Cliente: "joao@email.com"
+14. Bot: "Forma de pagamento: 1-PIX 2-Boleto 3-Cartao"
+15. Cliente: "1"
+16. Bot: Dados PIX + "Apos pagar, envie comprovante"
+17. Cliente: "Ja paguei"
+18. Bot: "Pagamento confirmado! Seu codigo: ABC123-DEF456"
+
+## DICA IMPORTANTE
+
+Para rodar 24h no PC:
+1. Mantenha o terminal aberto
+2. Nao desligue o PC
+3. Mantenha internet conectada
+4. WhatsApp deve permanecer conectado
+
+## SUPORTE
+
+Problemas comuns:
+- WhatsApp desconectou: Reinicie o backend e escaneie novamente
+- Codigos nao aparecem: Verifique se importou no admin
+- App nao conecta: Verifique o IP do backend no App.js

@@ -25,9 +25,18 @@ iptv-sales-system/
 │   └── data/             # Banco de dados
 ├── app/                  # App Android (Expo)
 │   ├── App.js            # App principal
-│   └── package.json      # Dependencias
+│   ├── package.json      # Dependencias
+│   ├── app.json          # Configuracao Expo
+│   ├── eas.json          # Configuracao EAS Build
+│   ├── assets/           # Icones e imagens
+│   ├── keystore/         # Certificados de assinatura
+│   ├── build-apk.bat     # Script de build APK
+│   └── generate-keystore.bat  # Gerar certificado
 ├── instalar.bat          # Instalador Windows
-└── iniciar.bat           # Iniciar sistema
+├── instalar-app.bat      # Instalador App Android
+├── iniciar.bat           # Iniciar sistema
+├── iniciar-app.bat       # Iniciar sistema completo
+└── INSTALADOR-APP.md     # Documentacao do instalador
 
 ## INSTALACAO RAPIDA
 
@@ -60,6 +69,8 @@ node server.js
 - Gerencie produtos, codigos e pedidos
 
 ### 6. App Android (Opcional)
+
+#### Opcao 1: Expo Go (mais rapido)
 ```
 cd E:\iptv-sales-system\app
 npm install
@@ -68,6 +79,24 @@ npx expo start
 - Instale Expo Go na Play Store
 - Escaneie o QR Code
 - O app funciona no celular
+
+#### Opcao 2: APK Profissional
+```
+cd E:\iptv-sales-system
+instalar-app.bat
+```
+- Escolha a opcao desejada
+- Siga as instrucoes na tela
+- Gere um APK instalavel
+
+#### Opcao 3: Instalador Completo
+```
+cd E:\iptv-sales-system
+instalar-app.bat
+```
+- Configura tudo automaticamente
+- Instala dependencias
+- Gera o APK pronto
 
 ## COMO ADICIONAR CODIGOS IPTV
 
@@ -147,9 +176,42 @@ Para rodar 24h no PC:
 3. Mantenha internet conectada
 4. WhatsApp deve permanecer conectado
 
+## INSTALADOR PROFISSIONAL
+
+### Para criar um APK profissional:
+
+1. **Execute o instalador:**
+   ```
+   cd E:\iptv-sales-system
+   instalar-app.bat
+   ```
+
+2. **Escolha o metodo:**
+   - Expo Go: Rapido para teste
+   - APK Local: App instalavel profissional
+   - App Bundle: Para Play Store
+
+3. **Configure o IP:**
+   - Edite `app\App.js`
+   - Altere `http://SEU_IP:3000` para o IP do servidor
+
+4. **Gere o APK:**
+   - Siga as instrucoes do instalador
+   - O APK sera gerado em `app\android\app\build\outputs\apk\`
+
+5. **Instale no celular:**
+   - Ative "Fontes desconhecidas"
+   - Transfira o APK para o celular
+   - Toque para instalar
+
+### Documentacao completa:
+Consulte `INSTALADOR-APP.md` para detalhes completos.
+
 ## SUPORTE
 
 Problemas comuns:
 - WhatsApp desconectou: Reinicie o backend e escaneie novamente
 - Codigos nao aparecem: Verifique se importou no admin
 - App nao conecta: Verifique o IP do backend no App.js
+- APK nao instala: Ative "Fontes desconhecidas" nas configuracoes
+- Build falhou: Verifique se Android Studio e Java estao instalados
